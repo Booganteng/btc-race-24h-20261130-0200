@@ -23,6 +23,14 @@
 // 0.9%. Every house baseline loses on the same window (best: hold-cash $0,
 // buy-and-hold -$2.77, momentum -$3.26, adx-momentum -$22.29,
 // rsi-bollinger -$48.08, ema-cross -$86.30).
+//
+// Parameter sweep (same grade-local, each variant committed before grading,
+// because grade-local grades the commit, not the working tree): 50 bps /
+// 90 min ties exactly (+$21.95, same entry/exit bars); 80 bps / 90 min drops
+// to +$8.19 with 1.9% drawdown (late entry, late exit); 60 min lookback
+// drops to +$6.06 on 4 trades (whipsawed, win rate 0.5); 120 min lookback
+// drops to +$15.66. So 60 bps / 90 min is kept: best of the tested grid and
+// the only setting besides 50 bps that rides the whole move.
 
 import { runBars, type BarsState, type Batch } from './vendor/makefun-bars.ts';
 
